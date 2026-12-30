@@ -1,0 +1,3 @@
+let x: uint64 = 2;
+let y: double = 1.5;
+y = x;

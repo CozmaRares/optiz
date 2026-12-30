@@ -1,0 +1,7 @@
+let a: int32;
+let b: int64;
+let c: uint32;
+let d: uint64;
+let e: float;
+let f: double;
+a;

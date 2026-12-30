@@ -14,9 +14,15 @@ struct SourceSpan {
     SourceLocation location;
 
     size_t End() const { return offset + length; }
+
+    inline static SourceSpan FromTo(SourceSpan first, SourceSpan last) {
+        assert(first.offset <= last.End());
+        return { first.offset, last.End() - first.offset, first.location };
+    }
 };
 
-inline SourceSpan SpanFromTo(SourceSpan first, SourceSpan last) {
-    assert(first.offset <= last.End());
-    return { first.offset, last.End() - first.offset, first.location };
-}
+template <typename T>
+struct Spanned {
+    T value;
+    SourceSpan span;
+};

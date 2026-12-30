@@ -1,0 +1,4 @@
+let x: uint64 = 18446744073709551615;
+let y: uint64 = 2;
+let z: uint64 = x / y;
+z % 256;

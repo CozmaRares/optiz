@@ -1,0 +1,4 @@
+let x: int32 = 10;
+const y: int64 = 2;
+x = x + y;
+x;

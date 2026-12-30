@@ -18,11 +18,11 @@
 
 [0-9]+ {
     errno = 0;
-    const std::intmax_t value = std::strtoimax(yytext, nullptr, 10);
-    if (errno == ERANGE || value > std::numeric_limits<int64_t>::max()) {
+    const std::uintmax_t value = std::strtoumax(yytext, nullptr, 10);
+    if (errno == ERANGE || value > std::numeric_limits<uint64_t>::max()) {
         return std::unexpected(LexError{ matchedSpan, "Integer literal out of range: {}", std::string_view(yytext, yyleng) });
     }
-    return Token::FromInteger(static_cast<int64_t>(value), matchedSpan);
+    return Token::FromInteger(static_cast<uint64_t>(value), matchedSpan);
 }
 
 [0-9]+(\.[0-9]*)?([eE][+-]?[0-9]+)? {
@@ -32,7 +32,12 @@
     return Token::FromFloat(value, matchedSpan);
 }
 
-[-+*/%()] {
+"let" { return Token::FromType(Token::KwLet, matchedSpan); }
+"const" { return Token::FromType(Token::KwConst, matchedSpan); }
+
+[a-zA-Z_][a-zA-Z0-9_]* { return Token::FromString(Token::Identifier, std::string_view(yytext, yyleng), matchedSpan); }
+
+[-+*/%():=;] {
     return Token::FromType(static_cast<unsigned char>(yytext[0]), matchedSpan);
 }
 

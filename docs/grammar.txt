@@ -1,8 +1,26 @@
+PROGRAM ::= STATEMENT+ EOF
+
+STATEMENT ::= DECLARATION
+            | ASSIGNMENT
+            | E ';'
+
+ASSIGNMENT ::= IDENT '=' E ';'
+
+DECLARATION ::= 'let' IDENT ':' IDENT ('=' E)? ';'
+              | 'const' IDENT ':' IDENT '=' E ';'
+
 E ::= T (('+' | '-') E)?
 
-T ::= F (('*' | '/') T)?
+T ::= F (('*' | '/' | '%') T)?
 
 F ::= ('+' | '-') F
     | INT
     | FLOAT
+    | SYMBOL
     | '(' E ')'
+
+SYMBOL ::= IDENT   // readonly node
+IDENT ::= [a-zA-Z_][a-zA-Z0-9_]*
+
+INT ::= [0-9]+
+FLOAT ::= [0-9]+ ('.' [0-9]*)? ([eE] ('+' | '-')? [0-9]+)?

@@ -12,6 +12,7 @@
 #include "codegen.hpp"
 #include "compiler_options.hpp"
 #include "parser.hpp"
+#include "typecheck.hpp"
 
 int CompileNative(const CodegenModule& codegen, std::string_view output) {
     auto clang = llvm::sys::findProgramByName("clang");
@@ -57,15 +58,20 @@ int main(int argc, char** argv) {
 
     Lexer lexer(source_input);
     Parser parser(lexer);
-    auto expression = parser.Parse();
-    if (!expression) {
-        expression.error()->Print();
+    auto program = parser.Parse();
+    if (!program) {
+        program.error()->Print();
         return 1;
     }
 
-    CodegenSession session;
-    auto& codegen = session.GetOrCreateModule("optiz-main");
-    if (auto result = codegen.GenerateMain(**expression); !result) {
+    auto checked = TypecheckVisitor::Check(**program);
+    if (!checked) {
+        checked.error()->Print();
+        return 1;
+    }
+
+    CodegenModule codegen("optiz-main");
+    if (auto result = codegen.GenerateMain(*checked); !result) {
         std::println(stderr, "{}", result.error());
         return 1;
     }

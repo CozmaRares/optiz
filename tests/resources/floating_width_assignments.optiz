@@ -1,0 +1,5 @@
+let x: float = 1.5;
+let y: double;
+y = x;
+x = y;
+x + 0.5;

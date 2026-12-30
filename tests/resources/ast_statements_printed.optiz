@@ -1,0 +1,4 @@
+let count: int32;
+const scale: double = 2.5;
+count = ((- 3) + 4);
+count;

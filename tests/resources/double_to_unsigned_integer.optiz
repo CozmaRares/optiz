@@ -1,0 +1,4 @@
+let x: double = 4294967295.0;
+let y: uint32 = x;
+let z: uint32 = 2;
+y / z;

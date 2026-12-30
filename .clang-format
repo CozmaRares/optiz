@@ -1,13 +1,13 @@
 BasedOnStyle: Google
 IndentWidth: 4
 ColumnLimit: 0
-AllowShortCaseLabelsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: false
 Cpp11BracedListStyle: false
 EmptyLineBeforeAccessModifier: Always
 NamespaceIndentation: All
 SpaceBeforeParens: ControlStatements
-AllowShortLoopsOnASingleLine: true
+AllowShortLoopsOnASingleLine: false
 AlignConsecutiveMacros: AcrossEmptyLinesAndComments
 AlignConsecutiveAssignments:  Consecutive
-AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortIfStatementsOnASingleLine: Never
 AccessModifierOffset: -4
